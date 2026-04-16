@@ -1,6 +1,5 @@
 <h2>Les annonces</h2>
 
-<!-- Barre de recherche et filtres -->
 <form method="GET" action="index.php" class="filtres">
     <input type="hidden" name="page" value="accueil">
 
@@ -44,22 +43,14 @@
     <button type="submit" class="btn btn-primary">Filtrer</button>
 </form>
 
-<!-- Grille des annonces -->
 <?php if (empty($resultats['annonces'])) : ?>
     <p>Aucune annonce trouvee.</p>
 <?php else : ?>
     <div class="annonces-grid">
         <?php foreach ($resultats['annonces'] as $annonce) : ?>
             <a href="index.php?page=annonce&action=show&id=<?= $annonce['id'] ?>" class="card">
-                <?php
-                // Chercher l'image de l'annonce
-                $sqlImg = "SELECT chemin FROM annonce_images WHERE annonce_id = :id LIMIT 1";
-                $stmtImg = $pdo->prepare($sqlImg);
-                $stmtImg->execute(['id' => $annonce['id']]);
-                $image = $stmtImg->fetch();
-                ?>
-                <?php if ($image) : ?>
-                    <img src="<?= $image['chemin'] ?>" alt="<?= htmlspecialchars($annonce['titre']) ?>">
+                <?php if (!empty($annonce['image_chemin'])) : ?>
+                    <img src="<?= $annonce['image_chemin'] ?>" alt="<?= htmlspecialchars($annonce['titre']) ?>">
                 <?php else : ?>
                     <img src="https://via.placeholder.com/400x200?text=Pas+d+image" alt="Pas d'image">
                 <?php endif; ?>
@@ -73,7 +64,6 @@
         <?php endforeach; ?>
     </div>
 
-    <!-- Pagination -->
     <?php if ($resultats['pages'] > 1) : ?>
         <div class="pagination">
             <?php for ($i = 1; $i <= $resultats['pages']; $i++) : ?>

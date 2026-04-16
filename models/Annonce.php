@@ -89,7 +89,8 @@ class Annonce
 
         $offset = ($page - 1) * $parPage;
 
-        $sql = "SELECT annonces.*, users.pseudo, categories.nom AS categorie_nom
+        $sql = "SELECT annonces.*, users.pseudo, categories.nom AS categorie_nom,
+                (SELECT chemin FROM annonce_images WHERE annonce_images.annonce_id = annonces.id LIMIT 1) AS image_chemin
                 FROM annonces
                 JOIN users ON annonces.user_id = users.id
                 JOIN categories ON annonces.categorie_id = categories.id
